@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peter Estética Automotiva | Biguaçu</title>
+<meta name="description" content="Lavação, polimento e vitrificação em Biguaçu. Peter Estética Automotiva deixa seu carro como 0 km.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 899px)">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width: 900px)">
+<script>
+/* Marca o html antes da primeira pintura: conteudo some so quando ha JS para revelar; intro 1x por sessao. */
+(function(){
+  var d=document.documentElement;d.classList.add('js');
+  var force=/[?&]intro=1/.test(location.search),seen=false;
+  try{seen=sessionStorage.getItem('peter-intro')==='1'}catch(e){}
+  if(force||!seen)d.classList.add('intro-on');
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex,nofollow"></head>
+<body id="top">
+<a class="skip" href="#servicos">Ir para o conteúdo</a>
+
+<!-- Sprite: contorno do carro que aparece na placa PETER -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="car-line" viewBox="0 0 120 44">
+    <path d="M6 34C12 25 24 22 36 20.5 44 9 78 9 86 20.5c12 1.5 24 4.5 28 13.5" />
+    <path d="M10 35.5c26-6 74-6 100 0" />
+    <path d="M18 27.5l9-2.5M102 27.5l-9-2.5" />
+  </symbol>
+</svg>
+
+<!-- INTRO: o hodometro zera, a placa chega, a cortina sobe -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-core">
+    <div class="intro-odo"><span class="odo odo--xl" id="introOdo"></span><span class="intro-km">km</span></div>
+    <div class="intro-plate">
+      <span translate="no" class="plate plate--lg">
+        <svg class="plate-car" viewBox="0 0 120 44"><use href="#car-line"/></svg>
+        <b>PETER</b><i>Estética Automotiva</i>
+      </span>
+    </div>
+  </div>
+  <button class="intro-skip" id="introSkip" type="button" tabindex="-1">Pular</button>
+</div>
+
+<header class="top" id="topbar">
+  <a class="brand" href="#top" aria-label="Peter Estética Automotiva, início">
+    <span translate="no" class="plate plate--mini">
+      <svg class="plate-car" viewBox="0 0 120 44"><use href="#car-line"/></svg>
+      <b>PETER</b><i>Estética Automotiva</i>
+    </span>
+  </a>
+  <div class="hud" aria-hidden="true"><span class="odo odo--hud" id="hud"></span><span class="hud-u">km</span></div>
+  <a class="top-cta" href="#orcamento">Orçamento</a>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-photo">
+    <picture>
+      <source media="(min-width: 900px)" srcset="img/hero.webp">
+      <img src="img/hero-m.webp" alt="Volkswagen Saveiro Cross vermelha entregue pela Peter Estética, com a placa PETER na frente" width="780" height="1040" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-copy">
+    <p class="kicker ln-wrap" data-reveal><span class="ln"><span>Estética automotiva · Biguaçu, SC</span></span></p>
+    <h1 class="display" data-reveal>
+      <span class="ln"><span>Seu carro</span></span>
+      <span class="ln"><span>como <span class="zero"><span class="odo" id="heroZero" aria-hidden="true"></span><span class="sr">0</span></span>&nbsp;km.</span></span>
+    </h1>
+    <p class="lead" data-reveal>Lavação, polimento e vitrificação. Cada carro sai com a placa Peter na frente.</p>
+    <div class="cta-row" data-reveal>
+      <a class="btn btn--fire" id="heroCta" data-wa="Olá, Peter! Vim pelo site e gostaria de um orçamento." href="#orcamento">
+        <span>Pedir orçamento no WhatsApp</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="#entregas">Ver entregas</a>
+    </div>
+    <p class="proof-chip" data-reveal>
+      <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></span>
+      <span><b>5,0</b> no Google · 10&nbsp;avaliações</span>
+    </p>
+  </div>
+</section>
+
+<!-- 2. SERVICOS -->
+<section class="sec services" id="servicos">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>O que fazemos</p>
+    <h2 class="h2" data-reveal>
+      <span class="ln"><span>Três serviços.</span></span>
+      <span class="ln"><span>Um objetivo: zero km.</span></span>
+    </h2>
+    <ul class="svc-list">
+      <li data-reveal>
+        <a class="svc" href="#orcamento" data-wa="Olá, Peter! Vim pelo site e gostaria de saber o valor da lavação.">
+          <span class="svc-k">Limpeza</span>
+          <span class="svc-t">Lavação</span>
+          <span class="svc-d">Limpeza caprichosa, por fora e por dentro. Para carros e motos.</span>
+          <span class="svc-go">Pedir valor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+      <li data-reveal>
+        <a class="svc" href="#orcamento" data-wa="Olá, Peter! Vim pelo site e gostaria de saber o valor do polimento.">
+          <span class="svc-k">Brilho</span>
+          <span class="svc-t">Polimento</span>
+          <span class="svc-d">Corrige o desgaste da pintura e devolve o brilho de cor viva.</span>
+          <span class="svc-go">Pedir valor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+      <li data-reveal>
+        <a class="svc" href="#orcamento" data-wa="Olá, Peter! Vim pelo site e gostaria de saber o valor da vitrificação.">
+          <span class="svc-k">Proteção</span>
+          <span class="svc-t">Vitrificação</span>
+          <span class="svc-d">Camada de proteção que mantém o brilho da pintura por mais tempo.</span>
+          <span class="svc-go">Pedir valor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. ENTREGAS -->
+<section class="sec deliveries" id="entregas">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Entregas</p>
+    <h2 class="h2" data-reveal>
+      <span class="ln"><span>Cada carro sai</span></span>
+      <span class="ln"><span>com a placa na frente.</span></span>
+    </h2>
+  </div>
+  <div class="track-bar wrap">
+    <p class="count" aria-hidden="true"><span class="odo odo--sm" id="slideNo"></span><span class="count-of">/ 03</span></p>
+    <p class="swipe-hint" aria-hidden="true">Deslize
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  </div>
+  <div class="track" id="track" role="region" tabindex="0" aria-label="Carros entregues">
+    <figure class="slide" data-reveal>
+      <div class="slide-img rv"><img src="img/silverado.webp" alt="Chevrolet Silverado branca com a placa PETER na frente" width="900" height="1200" loading="lazy"></div>
+      <figcaption><span class="tag">Entregue</span><b>Chevrolet Silverado</b><span>Biguaçu · SC</span></figcaption>
+    </figure>
+    <figure class="slide" data-reveal>
+      <div class="slide-img rv"><img src="img/saveiro-traseira.webp" alt="Volkswagen Saveiro Cross vermelha vista de trás, com a placa PETER" width="900" height="1200" loading="lazy"></div>
+      <figcaption><span class="tag">Entregue</span><b>Volkswagen Saveiro Cross</b><span>Biguaçu · SC</span></figcaption>
+    </figure>
+    <figure class="slide" data-reveal>
+      <div class="slide-img rv"><img src="img/chevette.webp" alt="Chevrolet Chevette bege com a placa PETER na frente" width="900" height="1200" loading="lazy"></div>
+      <figcaption><span class="tag">Entregue</span><b>Chevrolet Chevette</b><span>Biguaçu · SC</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. DE PERTO -->
+<section class="sec closeup" id="detalhes">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>De perto</p>
+    <h2 class="h2" data-reveal>
+      <span class="ln"><span>O capricho aparece</span></span>
+      <span class="ln"><span>no detalhe.</span></span>
+    </h2>
+    <div class="mosaic">
+      <figure class="m-big" data-reveal><div class="rv"><img src="img/roda.webp" alt="Detalhe da roda cromada de um Chevette com a pintura bege polida" width="1000" height="1333" loading="lazy"></div></figure>
+      <figure class="m-a" data-reveal><div class="rv"><img src="img/silverado-frente.webp" alt="Detalhe da frente da Silverado, com pneu e para-choque limpos" width="700" height="933" loading="lazy"></div></figure>
+      <figure class="m-b" data-reveal><div class="rv"><img src="img/interior.webp" alt="Interior limpo de uma Silverado, com volante e bancos" width="700" height="933" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PROVA -->
+<section class="sec proof proof--light" id="avaliacoes">
+  <div class="wrap proof-grid">
+    <div class="score" data-reveal>
+      <p class="eyebrow">No Google</p>
+      <p class="score-n"><span class="odo odo--score" id="scoreOdo" aria-hidden="true"></span><span class="sr">5</span><span class="score-dec">,0</span></p>
+      <p class="score-t">10&nbsp;avaliações, todas com 5&nbsp;estrelas.</p>
+      <a class="link" href="https://www.google.com/maps/place/Peter+est%C3%A9tica+automotivo/@-27.5173409,-48.6492611,17z" target="_blank" rel="noopener">Ver no Google Maps</a>
+    </div>
+    <div class="quotes">
+      <blockquote data-reveal>
+        <p>Trabalho impecável, só produto de qualidade e um capricho com cada detalhe.</p>
+        <footer>Flavia A. · avaliação no Google</footer>
+      </blockquote>
+      <blockquote data-reveal>
+        <p>O Peterson é super caprichoso e cuidadoso no que faz, deixou meu carro impecável.</p>
+        <footer>Nathália W. · avaliação no Google</footer>
+      </blockquote>
+      <blockquote data-reveal>
+        <p>Levei minha moto e já indiquei pra todo mundo que eu conheço. Muito cuidado e dedicação.</p>
+        <footer>Anelise G. · avaliação no Google</footer>
+      </blockquote>
+      <p class="quote-note" data-reveal>Destaque do Google: “muito sincero com o que precisa ser reparado no veículo”.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ORCAMENTO / ZEROU -->
+<section class="sec contact" id="orcamento">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Orçamento</p>
+    <h2 class="h2 h2--xl" data-reveal>
+      <span class="ln"><span>Zerou.</span></span>
+      <span class="ln"><span>É a vez do</span></span>
+      <span class="ln"><span>seu carro.</span></span>
+    </h2>
+    <p class="lead lead--c" data-reveal>Escolha o serviço, diga o modelo e envie. A conversa abre no WhatsApp já com tudo escrito.</p>
+
+    <form class="quote" id="quote" data-reveal novalidate>
+      <fieldset>
+        <legend>Serviço</legend>
+        <div class="chips" role="radiogroup">
+          <label><input type="radio" name="svc" value="lavação" checked><span>Lavação</span></label>
+          <label><input type="radio" name="svc" value="polimento"><span>Polimento</span></label>
+          <label><input type="radio" name="svc" value="vitrificação"><span>Vitrificação</span></label>
+          <label><input type="radio" name="svc" value="serviço (ainda não sei qual)"><span>Não sei ainda</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Veículo</legend>
+        <div class="chips" role="radiogroup">
+          <label><input type="radio" name="veh" value="carro" checked><span>Carro</span></label>
+          <label><input type="radio" name="veh" value="moto"><span>Moto</span></label>
+          <label><input type="radio" name="veh" value="caminhonete"><span>Caminhonete</span></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Modelo e ano <em>(opcional)</em></span>
+        <input type="text" name="model" inputmode="text" autocomplete="off" placeholder="Ex.: Saveiro Cross 2012" maxlength="60">
+      </label>
+      <button class="btn btn--fire btn--block" type="submit">
+        <span>Enviar no WhatsApp</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+
+    <div class="where" data-reveal>
+      <div>
+        <h3>Onde fica</h3>
+        <p>R. Clementina de Andrade<br>Rio Caveiras, Biguaçu · SC<br>CEP 88161-622</p>
+        <a class="link" href="https://www.google.com/maps/dir/?api=1&destination=-27.5173409,-48.6492611" target="_blank" rel="noopener">Abrir rota</a>
+      </div>
+      <div>
+        <h3>Fale agora</h3>
+        <p>WhatsApp<br><b>(48) 99844-6077</b></p>
+        <a class="link" data-wa="Olá, Peter! Vim pelo site." href="#orcamento">Chamar no WhatsApp</a>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <p>Confirme os dias e horários direto no WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span translate="no" class="plate plate--mini">
+      <svg class="plate-car" viewBox="0 0 120 44"><use href="#car-line"/></svg>
+      <b>PETER</b><i>Estética Automotiva</i>
+    </span>
+    <p>Biguaçu · SC · @peter.estetica_automotiva_</p>
+    <p class="foot-note">Prévia de design. As fotos são das entregas publicadas no Instagram da Peter Estética.</p>
+  </div>
+</footer>
+
+<!-- Barra fixa do celular -->
+<nav class="dock" id="dock" aria-label="Ações rápidas">
+  <a class="btn btn--fire" data-wa="Olá, Peter! Vim pelo site e gostaria de um orçamento." href="#orcamento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2.2z" fill="currentColor"/></svg>
+    <span>Orçamento</span>
+  </a>
+  <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=-27.5173409,-48.6492611" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>
+    <span>Rota</span>
+  </a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.9l-5.9 3.1 1.2-6.6L2.500 9.800l6.600-.9z" fill="currentColor"/></symbol>
+</svg>
+
+<script src="app.js" defer></script>
+<div style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:2147483647;background:rgba(0,0,0,.78);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap">Prévia de demonstração criada por Luan Medeiros. Não é o site oficial.</div></body>
+</html>
